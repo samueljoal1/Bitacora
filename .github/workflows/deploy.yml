@@ -18,8 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,8 +32,8 @@ jobs:
         run: npm ci
       - name: Build
         run: |
-          test -n "$VITE_SUPABASE_URL" || (echo "Set the VITE_SUPABASE_URL Actions secret." && exit 1)
-          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || (echo "Set the VITE_SUPABASE_PUBLISHABLE_KEY Actions secret." && exit 1)
+          test -n "$VITE_SUPABASE_URL" || (echo "Set the VITE_SUPABASE_URL Actions variable." && exit 1)
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || (echo "Set the VITE_SUPABASE_PUBLISHABLE_KEY Actions variable." && exit 1)
           npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5

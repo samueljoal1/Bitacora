@@ -1149,7 +1149,8 @@ function showNotebook(user, userId) {
       activeEditor.contentEditable = 'true'
       isLoadingPages = false
       updatePageNavigation()
-      setStatus('No se pudo sincronizar. Revisa la conexión e inténtalo de nuevo.')
+      const detail = typeof error?.message === 'string' ? error.message : 'Error desconocido'
+      setStatus(`No se pudo sincronizar: ${detail}`)
     }
   }
 
