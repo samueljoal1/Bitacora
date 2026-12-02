@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALO & SAMU | Our Little World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f1e5;
+    --paper: #fffaf0;
+    --pink: #e9a9ad;
+    --blue: #a9c8d5;
+    --brown: #604b40;
+    --green: #a8b79b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 10% 20%, #e9d9c9 0%, transparent 40%),
+      radial-gradient(ellipse at 90% 80%, #dce4d3 0%, transparent 40%),
+      var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* DECORACIÓN DE FONDO */
+
+.background-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating {
+    position: absolute;
+    font-size: 35px;
+    opacity: .55;
+    animation: float 6s ease-in-out infinite;
+}
+
+.f1 { top: 12%; left: 8%; transform: rotate(-15deg); }
+.f2 { top: 23%; right: 9%; animation-delay: 1s; }
+.f3 { bottom: 15%; left: 12%; animation-delay: 2s; }
+.f4 { bottom: 20%; right: 12%; animation-delay: 3s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+.top-label {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: #9b8170;
+    transform: rotate(-3deg);
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 8vw, 76px);
+    letter-spacing: 3px;
+    font-weight: 600;
+    text-align: center;
+    color: #70574b;
+}
+
+.subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    color: #a78977;
+    margin-top: 3px;
+    margin-bottom: 42px;
+}
+
+/* CUADERNOS */
+
+.notebooks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 850px;
+}
+
+.notebook-card {
+    width: 275px;
+    height: 365px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .35s ease;
+}
+
+.notebook-card:hover {
+    transform: translateY(-12px) rotate(-2deg);
+}
+
+.notebook {
+    height: 100%;
+    width: 100%;
+    border-radius: 9px 17px 17px 9px;
+    position: relative;
+    box-shadow: 8px 12px 20px #66544435;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-left: 13px solid #00000015;
+    overflow: hidden;
+}
+
+.notebook.salo {
+    background: #e9b8b5;
+}
+
+.notebook.samu {
+    background: #a9c8d5;
+}
+
+.notebook::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px dashed #ffffff9c;
+    border-radius: 5px 12px 12px 5px;
+}
+
+.notebook::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent 40%, #ffffff22 50%, transparent 60%);
+    pointer-events: none;
+}
+
+.notebook-decoration {
+    font-size: 48px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.notebook-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #fffaf0;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 2px;
+}
+
+.notebook-description {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: #fffaf0;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 85px;
+    height: 25px;
+    background: #f7e8bcaa;
+    z-index: 2;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 31px;
+    z-index: 2;
+}
+
+.sticker-one {
+    top: 55px;
+    right: 35px;
+    transform: rotate(15deg);
+}
+
+.sticker-two {
+    bottom: 48px;
+    left: 30px;
+    transform: rotate(-15deg);
+}
+
+.sticker-three {
+    bottom: 45px;
+    right: 28px;
+    font-size: 25px;
+}
+
+/* TEXTO INFERIOR */
+
+.instruction {
+    margin-top: 40px;
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    color: #967d6d;
+    text-align: center;
+}
+
+.footer {
+    margin-top: 22px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #a99787;
+    text-align: center;
+}
+
+/* MODAL DE ACCESO */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #45382e8a;
+    backdrop-filter: blur(7px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+    animation: fade .25s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 400px;
+    background: var(--paper);
+    padding: 38px 30px;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 20px 60px #0003;
+    animation: appear .35s ease;
+}
+
+@keyframes appear {
+    from { transform: translateY(20px) scale(.96); }
+    to { transform: translateY(0) scale(1); }
+}
+
+.close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #927e6d;
+    cursor: pointer;
+}
+
+.modal-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    color: #9c897a;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.code-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e2d4c4;
+    background: #fffdf8;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 8px;
+    outline: none;
+    color: var(--brown);
+}
+
+.code-input:focus {
+    border-color: #c59d88;
+    box-shadow: 0 0 0 3px #c59d8820;
+}
+
+.enter-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 8px;
+    background: #947969;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.enter-button:hover {
+    background: #735c4d;
+    transform: translateY(-2px);
+}
+
+.message {
+    min-height: 20px;
+    font-size: 12px;
+    color: #bd7777;
+    margin-top: 13px;
+}
+
+@media(max-width: 650px) {
+    main {
+        padding-top: 55px;
+    }
+
+    .notebooks {
+        gap: 35px;
+    }
+
+    .notebook-card {
+        width: min(270px, 85vw);
+        height: 340px;
+    }
+
+    .subtitle {
+        margin-bottom: 30px;
+    }
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 3;
+    border: 1px solid #ffffffa6;
+    border-radius: 999px;
+    padding: 10px 15px;
+    color: #604b40;
+    background: #fffaf0d9;
+    box-shadow: 0 7px 20px #55463820;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px #55463830;
+}
+
+.notebook {
+    background-image:
+      linear-gradient(110deg, #ffffff35, transparent 26%, #00000012 100%),
+      repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 4px);
+    box-shadow: 10px 16px 25px #3c302d42, inset 3px 0 5px #ffffff38, inset -5px 0 8px #00000017;
+    transform: perspective(900px) rotateY(-5deg);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.notebook-card:hover .notebook {
+    transform: perspective(900px) rotateY(-1deg) translateX(4px);
+    box-shadow: 15px 20px 30px #3c302d4d, inset 3px 0 5px #ffffff38, inset -5px 0 8px #00000017;
+}
+
+.notebook::before {
+    box-shadow: inset 0 0 16px #ffffff21;
+}
+
+.notebook.salo {
+    background-color: #e9b8b5;
+    background-image:
+      radial-gradient(ellipse at 75% 20%, #ffffff58, transparent 45%),
+      linear-gradient(125deg, #d99da9, #efc5c0 52%, #cb8fa2);
+}
+
+.notebook.samu {
+    background-color: #a9c8d5;
+    background-image:
+      radial-gradient(ellipse at 75% 20%, #ffffff58, transparent 45%),
+      linear-gradient(125deg, #527ca9, #8cb4d0 52%, #385d8e);
+}
+
+.notebook.samu .notebook-name {
+    font-family: 'Bungee', sans-serif;
+    text-shadow: 2px 3px 0 #24466f, 4px 5px 0 #15304e99;
+}
+
+.notebook.samu .notebook-description {
+    font-family: 'Permanent Marker', cursive;
+}
+
+body.dark-mode {
+    --cream: #111824;
+    --paper: #1d2734;
+    --brown: #e6e2df;
+    background:
+      radial-gradient(ellipse at 10% 20%, #303047 0%, transparent 42%),
+      radial-gradient(ellipse at 90% 80%, #20343a 0%, transparent 43%),
+      var(--cream);
+    color: var(--brown);
+}
+
+body.dark-mode h1 { color: #f0dfd1; }
+body.dark-mode .top-label,
+body.dark-mode .subtitle,
+body.dark-mode .instruction,
+body.dark-mode .footer { color: #c5b4a7; }
+body.dark-mode .modal-content { background: #202a36; color: #f0e9e2; }
+body.dark-mode .modal-content p { color: #c2b5aa; }
+body.dark-mode .modal-content h2 { color: #f6e8df; }
+body.dark-mode .code-input { background: #151e29; border-color: #465563; color: #f7f1e8; }
+body.dark-mode .close { color: #d3c4b8; }
+
+.top-label { color: #745742; }
+h1 { color: #624b3e; }
+.subtitle,
+.instruction { color: #745742; }
+.footer { color: #6c594b; }
+.modal-content p { color: #6f5c50; }
+.close { color: #69584c; }
+.message { color: #963d3d; }
+.enter-button:disabled { cursor: progress; opacity: .9; }
+
+.notebook.salo .notebook-name,
+.notebook.salo .notebook-description {
+    color: #553449;
+    text-shadow: none;
+}
+
+.notebook.samu {
+    background-color: #315b83;
+    background-image:
+      radial-gradient(ellipse at 75% 20%, #ffffff38, transparent 45%),
+      linear-gradient(125deg, #315b83, #406f97 52%, #22496f);
+}
+
+.notebook.samu .notebook-description {
+    text-shadow: 0 2px 3px #102f50;
+}
+
+body.dark-mode .top-label,
+body.dark-mode .subtitle,
+body.dark-mode .instruction,
+body.dark-mode .footer { color: #e1d3c5; }
+body.dark-mode .modal-content p { color: #e0d5ca; }
+
+@media (max-width: 650px) {
+    .theme-toggle {
+        top: 12px;
+        right: 12px;
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    main { padding: 70px 16px 35px; }
+    .notebook-card:hover { transform: none; }
+    .notebook-card { max-width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">🌙 Modo oscuro</button>
+
+<div class="background-decoration">
+    <span class="floating f1">✿</span>
+    <span class="floating f2">♡</span>
+    <span class="floating f3">✧</span>
+    <span class="floating f4">🌼</span>
+</div>
+
+<main>
+
+    <div class="top-label">a little place for our memories</div>
+
+    <h1>SALO & SAMU</h1>
+
+    <div class="subtitle">Two worlds, infinite pages ♡</div>
+
+    <section class="notebooks">
+
+        <!-- CUADERNO SALO -->
+
+        <div class="notebook-card" onclick="openLogin('SALO')">
+            <div class="tape"></div>
+
+            <div class="notebook salo">
+
+                <span class="sticker sticker-one">♡</span>
+                <span class="sticker sticker-two">🌷</span>
+                <span class="sticker sticker-three">✧</span>
+
+                <div class="notebook-decoration">🌸</div>
+                <div class="notebook-name">SALO</div>
+                <div class="notebook-description">My little universe</div>
+
+            </div>
+        </div>
+
+        <!-- CUADERNO SAMU -->
+
+        <div class="notebook-card" onclick="openLogin('SAMU')">
+            <div class="tape"></div>
+
+            <div class="notebook samu">
+
+                <span class="sticker sticker-one">✦</span>
+                <span class="sticker sticker-two">☁️</span>
+                <span class="sticker sticker-three">★</span>
+
+                <div class="notebook-decoration">📘</div>
+                <div class="notebook-name">SAMU</div>
+                <div class="notebook-description">My own little world</div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <div class="instruction">
+        Choose your notebook and start creating...
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE · SALO & SAMU
+    </div>
+
+</main>
+
+<!-- VENTANA DE INGRESO -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeLogin()">×</button>
+
+        <div class="modal-icon">🔐</div>
+
+        <h2 id="modalTitle">Welcome!</h2>
+
+        <p>Enter your personal code to open your notebook.</p>
+
+        <form id="loginForm">
+
+            <input
+                class="code-input"
+                id="userCode"
+                type="password"
+                inputmode="numeric"
+                maxlength="8"
+                placeholder="••••"
+                autocomplete="off"
+                required
+            >
+
+            <button class="enter-button" type="submit">
+                Open my notebook →
+            </button>
+
+        </form>
+
+        <div class="message" id="message"></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- CONEXIÓN CON VITE Y SUPABASE -->
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
+
+
