@@ -22,6 +22,24 @@ let activeBlobUrls = []
 let isAuthenticating = false
 const attachmentBucket = 'notebook-attachments'
 
+async function invokeEdgeFunction(name, body) {
+  const { data, error } = await supabase.functions.invoke(name, { body })
+  if (!error) return data
+
+  if (error.context?.json) {
+    try {
+      const responseBody = await error.context.json()
+      if (responseBody?.error) throw new Error(responseBody.error)
+    } catch (parseError) {
+      if (parseError instanceof Error && !(parseError instanceof SyntaxError)) {
+        throw parseError
+      }
+    }
+  }
+
+  throw error
+}
+
 function setTheme(isDark) {
   document.body.classList.toggle('dark-mode', isDark)
   document.querySelectorAll('.theme-toggle, .notebook-theme-toggle').forEach((button) => {
@@ -1025,14 +1043,11 @@ function showNotebook(user, userId) {
     codeStatus.innerHTML = '<span class="loading-spinner" aria-hidden="true"></span> Verificando y actualizando...'
     setStatus('Actualizando código de acceso...', true)
     try {
-      const { data, error } = await supabase.functions.invoke('clever-handler', {
-        body: {
-          action: 'change_access_code',
-          current_code: currentCode,
-          new_code: newCode
-        }
+      const data = await invokeEdgeFunction('clever-handler', {
+        action: 'change_access_code',
+        current_code: currentCode,
+        new_code: newCode
       })
-      if (error) throw error
       if (!data?.success) throw new Error(data?.error || 'No se pudo actualizar el código.')
       codeForm.reset()
       codeStatus.textContent = 'Código actualizado. Úsalo la próxima vez que ingreses.'
@@ -1175,11 +1190,10 @@ loginForm.addEventListener('submit', async (event) => {
   message.innerHTML = '<span class="loading-spinner" aria-hidden="true"></span> Verificando tu acceso...'
 
   try {
-    const { data, error } = await supabase.functions.invoke('clever-handler', {
-      body: { usuario: user, codigo: code }
+    const data = await invokeEdgeFunction('clever-handler', {
+      usuario: user,
+      codigo: code
     })
-
-    if (error) throw error
     if (!data?.success || !data?.token_hash) {
       throw new Error(data?.error || 'No se pudo validar el acceso.')
     }
